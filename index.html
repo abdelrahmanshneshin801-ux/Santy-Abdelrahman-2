@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مفاجأة حب جاهلية 💖</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #ffdee9;
+  overflow: hidden;
+  color: #fff;
+  padding: 20px;
+}
+
+/* صفحة الدخول */
+#loginBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255,255,255,0.2);
+  padding: 30px 50px;
+  border-radius: 15px;
+  text-shadow: 1px 1px 3px #ff3f6e;
+}
+#loginBox input {
+  padding: 10px;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  border: none;
+  margin-top: 15px;
+}
+#loginBox button {
+  margin-top: 15px;
+  padding: 10px 30px;
+  font-size: 1.2rem;
+  border-radius: 12px;
+  border: none;
+  background: #ff6f91;
+  color: white;
+  cursor: pointer;
+}
+#loginBox button:hover { background: #ff3f6e; transform: scale(1.05); }
+
+/* خلفية القلوب */
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  transform: rotate(-45deg);
+  animation: floatHeart 6s linear infinite;
+  opacity: 0.8;
+}
+.heart::before, .heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50%;
+}
+.heart::before { top: -10px; left: 0; }
+.heart::after { top: 0; left: 10px; }
+@keyframes floatHeart {
+  0% {transform: translateY(100vh) rotate(-45deg); opacity:0;}
+  50% {opacity:1;}
+  100% {transform: translateY(-10vh) rotate(-45deg); opacity:0;}
+}
+
+/* محتوى الموقع */
+#protectedContent { display:none; width:100%; }
+
+h1 { font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 10px #ff6f91; }
+#timer { font-size: 1.5rem; margin-top: 15px; padding: 10px 20px; background: rgba(255,255,255,0.2); border-radius: 12px; text-shadow: 1px 1px 3px #ff3f6e; }
+#question { font-size: 2rem; margin: 20px; text-shadow: 1px 1px 5px #ff3f6e; }
+button.mainBtn {
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 12px;
+  background: #ff6f91;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 10px;
+}
+button.mainBtn:hover { transform: scale(1.1); background: #ff3f6e; }
+#poem { display: none; font-size: 1.2rem; line-height: 1.8; margin-top: 20px; max-width: 700px; text-shadow: 1px 1px 5px #ff3f6e; }
+#loveMessageBox { display: none; background: rgba(255,255,255,0.9); color: #ff3f6e; padding: 20px; border-radius: 15px; max-width: 700px; margin-top: 20px; line-height: 1.6; font-size: 1rem; }
+#surprise { display: none; flex-direction: column; align-items: center; margin-top: 20px; }
+#surprise img { max-width: 90%; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+audio { margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<!-- صفحة الدخول -->
+<div id="loginBox">
+  <h2>ادخل كلمة السر للوصول</h2>
+  <input type="password" id="passwordInput" placeholder="كلمة السر">
+  <button id="loginBtn">دخول</button>
+</div>
+
+<!-- المحتوى المحمي -->
+<div id="protectedContent">
+
+<h1>💌 happy valentine day baby !</h1>
+<div id="timer">لقد عرفنا بعض منذ: 0 يوم 0 ساعة 0 دقيقة 0 ثانية</div>
+<div id="question">بتحبيني؟</div>
+<div id="buttons">
+  <button id="yesBtn" class="mainBtn">Yes 💖</button>
+  <button id="noBtn" class="mainBtn">No 😅</button>
+</div>
+
+<div id="poem">
+قِفا نَبكِ مِن ذِكرى حَبيبٍ وَمَنزِلِ<br>
+فَتوضِحَ فَالمِقراةِ لَم يَعفُ رَسمُها<br>
+وَلَيلٍ كَمَوجِ البَحرِ أَرخى سُدولَهُ<br>
+عَلَيَّ بِأَنواعِ الهُمومِ لِيَبتَلي<br>
+أُحِبُّكِ حُبًّا لَو تَفَجَّرَ بَعضُهُ<br>
+عَلى الخَلقِ ماتَ الخَلقُ مِن شِدَّةِ الحُبِّ<br>
+وَإِنّي لَأَهوى النَومَ في غَيرِ حينِهِ<br>
+لَعَلَّ لِقاءً في المَنامِ يَكونُ<br>
+وَلَقَد ذَكَرتُكِ وَالرِماحُ نَواهِلٌ<br>
+مِنّي وَبِيضُ الهِندِ تَقطُرُ مِن دَمي
+</div>
+
+<div id="surprise">
+  <img src="surprise-image.jpg" alt="صورة سانتي">
+  <audio id="backgroundAudio" controls>
+    <source src="love-song.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<button id="messageButton" class="mainBtn">رسالة خاصة ❤️</button>
+<div id="loveMessageBox">
+من اول لحظة شوفتك فيها حبيتك و جريت عليكي شبه العيل الصغير حبيتك بكل قلبي و اخترت تكوني جمبي و اخترت أحطك في متحف قلبي و تبقي القطعه الأثمن و الأوحد و الأجمل الي في حياتي حبي الاول و الأخير محبتش قدك و لا هحب بجنونك و عصبيتك و طفولتك و بإذن الله تبقي ام عيالي و زوجتي و بنتي أنا فعلا مش هلاقي زيك خفيف علي قلبي و لا هلاقي احسن منك و لا أطيب منك ولا هلاقي الحب في حد تاني غيرك كنتي و ستظلي الحته الطريه الي في القلب و بدعي من كل قلبي نكمل حياتنا مع بعض و كل الي ببقي عاوز اسمعه كلمه بحبك منك و منك انتي بسسسسس ❤️
+</div>
+
+</div>
+
+<script>
+// توليد القلوب
+for(let i=0;i<30;i++){
+  let heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.animationDuration = (4+Math.random()*4)+'s';
+  heart.style.width = (10+Math.random()*20)+'px';
+  heart.style.height = heart.style.width;
+  document.body.appendChild(heart);
+}
+
+// تايمر مفصل
+function updateTimer(){
+  const now = new Date();
+  const start = new Date('2025-09-26T00:00:00');
+  let diff = Math.floor((now - start)/1000);
+  const days = Math.floor(diff/(3600*24));
+  diff -= days*3600*24;
+  const hours = Math.floor(diff/3600);
+  diff -= hours*3600;
+  const minutes = Math.floor(diff/60);
+  const seconds = diff%60;
+  const timerEl = document.getElementById('timer');
+  if(timerEl) timerEl.textContent = `لقد عرفنا بعض منذ: ${days} يوم ${hours} ساعة ${minutes} دقيقة ${seconds} ثانية`;
+}
+setInterval(updateTimer,1000);
+updateTimer();
+
+// العناصر
+const loginBtn = document.getElementById('loginBtn');
+const passwordInput = document.getElementById('passwordInput');
+const protectedContent = document.getElementById('protectedContent');
+const loginBox = document.getElementById('loginBox');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const poem = document.getElementById('poem');
+const surprise = document.getElementById('surprise');
+const audio = document.getElementById('backgroundAudio');
+const messageButton = document.getElementById('messageButton');
+const loveBox = document.getElementById('loveMessageBox');
+
+loginBtn.addEventListener('click',()=>{
+  if(passwordInput.value === '881123'){
+    loginBox.style.display='none';
+    protectedContent.style.display='block';
+  } else {
+    alert("كلمة السر خاطئة! 🔒");
+  }
+});
+
+// زر No يهرب
+if(noBtn){
+  noBtn.addEventListener('mouseenter', () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 100);
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  });
+}
+
+// زر Yes
+if(yesBtn){
+  yesBtn.addEventListener('click', () => {
+    poem.style.display = 'block';
+    surprise.style.display = 'flex';
+    const audioPromise = audio.play();
+    if(audioPromise !== undefined){
+      audioPromise.then(_=>{}).catch(err=>{
+        console.log("المتصفح منع التشغيل التلقائي، اضغط play لتشغيل الأغنية");
+      });
+    }
+    messageButton.style.display = 'block';
+    yesBtn.disabled = true;
+    noBtn.style.display = 'none';
+  });
+}
+
+// زر الرسالة
+if(messageButton){
+  messageButton.addEventListener('click', () => {
+    loveBox.style.display = loveBox.style.display === 'block' ? 'none' : 'block';
+  });
+}
+</script>
+</body>
+</html>
